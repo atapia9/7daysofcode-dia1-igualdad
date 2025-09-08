@@ -1,0 +1,106 @@
+{
+  "name": "comparaciones-js-7days",
+  "version": "1.0.0",
+  "description": "Ejemplo de comparaciones seguras en JS para #7DaysOfCode Día 1",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node src/index.js"
+  },
+  "keywords": ["javascript","comparacion","7daysofcode"],
+  "author": "",
+  "license": "MIT"
+}
+EOF
+cat > "$BASE_DIR/.gitignore" <<\"EOF\"
+node_modules
+.DS_Store
+EOF
+YEAR=$(date +%Y); cat > "$BASE_DIR/LICENSE" <<\"EOF\"
+MIT License
+
+Copyright (c) ${YEAR} YOUR_NAME
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+EOF
+cat > "$BASE_DIR/README.md" <<\"EOF\"
+# Comparaciones seguras en JavaScript – #7DaysOfCode (Día 1)
+
+Este proyecto demuestra cómo comparar valores en JavaScript evitando conversiones implícitas de tipo.
+
+## Ejecutar
+
+```bash
+npm start
+```
+
+## Código principal
+
+El archivo `src/index.js` compara números y strings usando `===` y, cuando aplica, combinando `==` con `!==` para detectar "mismo valor pero distinto tipo".
+
+## Publicar en GitHub
+
+1. Inicia git y haz el primer commit:
+   ```bash
+   git init
+   git add .
+   git commit -m "chore: init proyecto 7DaysOfCode día 1"
+   ```
+2. Crea un repositorio en GitHub y agrega el remoto (reemplaza USER/REPO):
+   ```bash
+   git remote add origin git@github.com:USER/REPO.git
+   git branch -M main
+   git push -u origin main
+   ```
+3. (Opcional) GitHub Actions ya está configurado en `.github/workflows/ci.yml`.
+
+## Licencia
+
+MIT
+EOF
+cat > "$BASE_DIR/.github/workflows/ci.yml" <<\"EOF\"
+name: Node CI
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci || npm i
+      - run: npm test
+EOF
+cat > "$BASE_DIR/src/index.js" <<\"EOF\"
+let numeroUn = 1
+let stringUn = 1
+
+let numeroTreinta = 30
+let stringTreinta = 30
+
+let numeroDiez = 10
+let stringDiez = 10
+
+if (numeroUn == stringUn && numeroUn !== stringUn) {
+  console.log(Las
